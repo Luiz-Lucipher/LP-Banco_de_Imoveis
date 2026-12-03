@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Banco de Imóveis Navegantes</title>
+<meta name="description" content="Studios e lofts perto do mar em Navegantes: Grand Loft, Oasis Lumière e Domus. Banco de Imóveis, 40 anos de mercado. CRECI J-1848.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Refs: Loft Centro Navegantes (clima e serifa), Behance NEXT (título escalonado, números grandes, filetes) e Vellaro (alternância claro/escuro). Navy e amarelo do Banco de Imóveis. */
+:root{
+  --bg:#12152a; --panel:#1a1e38; --line:#343a60; --line-2:#4a5180;
+  --ivory:#f7f4ea; --paper:#f4f1e8; --paper-line:#d9d4c3; --ink:#12152a; --ink-2:#464a61;
+  --text:#d3d4e4; --mute:#a9acc6; --yellow:#fff112;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:8px; --ease:cubic-bezier(.2,.7,.2,1); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.02rem/1.6 var(--sans)}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.band{padding-block:96px}
+h1,h2,h3{margin:0;color:var(--ivory);font-family:var(--serif);font-weight:500;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(2.5rem,5.6vw,4.2rem)}
+h1 em,h2 em{color:var(--yellow);font-style:italic}
+p{margin:0}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.paper{background:var(--paper);color:var(--ink-2)}
+.paper h2,.paper h3{color:var(--ink)}
+.paper h2 em{color:var(--ink);background:linear-gradient(transparent 68%,var(--yellow) 68% 92%,transparent 92%)}
+.paper :focus-visible{outline-color:var(--ink)}
+.kicker{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:13px 26px;border-radius:99px;border:1px solid var(--yellow);background:var(--yellow);color:var(--ink);font:600 .78rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;text-align:center;cursor:pointer;transition:color .3s,border-color .3s,transform .3s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;transform:translateY(101%);transition:transform .35s var(--ease)}
+.btn:hover::before{transform:none}
+.btn:hover{border-color:#fff;color:var(--ink);transform:translateY(-2px)}
+.btn.o{background:transparent;color:var(--ivory);border-color:var(--line-2)}
+.btn.o:hover{border-color:#fff;color:var(--ink)}
+.wa-ico{width:17px;height:17px;fill:currentColor;flex:none}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+
+/* topo */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--yellow);transform:scaleX(0);transform-origin:0 50%;z-index:60}
+.top{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:50;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+.top.solid{background:rgba(18,21,42,.92);backdrop-filter:blur(10px);border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:14px}
+.brand{display:block;flex:none}
+.brand img{height:42px;width:auto}
+.foot-logo{height:34px;width:auto;margin-bottom:8px}
+.menu{display:flex;gap:30px}
+.menu a{color:var(--ivory);text-decoration:none;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;padding-block:6px;background:linear-gradient(var(--yellow),var(--yellow)) left bottom/0 1px no-repeat;transition:background-size .3s var(--ease)}
+.menu a:hover{background-size:100% 1px}
+.top .btn{min-height:42px;padding:10px 18px}
+
+/* abertura */
+.hero{position:relative;isolation:isolate;min-height:max(660px,100vh);display:flex;align-items:flex-end;overflow:hidden;padding-top:110px}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 0;z-index:-2;animation:zoom 14s var(--ease) both}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(18,21,42,.85) 0%,rgba(18,21,42,.45) 50%,rgba(18,21,42,.1) 100%),linear-gradient(0deg,var(--bg) 2%,rgba(18,21,42,0) 55%,rgba(18,21,42,0) 78%,rgba(18,21,42,.6) 100%)}
+.hero .wrap{width:100%;padding-bottom:36px}
+.hero h1{font-size:clamp(3.1rem,9vw,7.4rem);line-height:.94;margin:10px 0 22px}
+.hero h1 span{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.06em}
+.hero h1 span>b{display:block;font-weight:500;animation:rise 1s var(--ease) both}
+.hero h1 span+span>b{animation-delay:.14s}
+.hero .row{display:flex;justify-content:space-between;align-items:center;gap:20px 24px;flex-wrap:wrap;animation:fade 1s .45s both}
+.hero .lead{max-width:40ch;color:var(--ivory)}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.pick{display:flex;align-items:center;gap:14px;padding:10px;border:1px solid var(--line);border-radius:var(--r);background:rgba(18,21,42,.74);backdrop-filter:blur(8px);text-decoration:none;color:var(--text);animation:up .8s var(--ease) backwards;transition:border-color .3s,transform .3s var(--ease)}
+.pick:nth-child(1){animation-delay:.55s}.pick:nth-child(2){animation-delay:.68s}.pick:nth-child(3){animation-delay:.81s}
+.pick:hover{border-color:var(--yellow);transform:translateY(-4px)}
+.pick img{width:66px;height:66px;object-fit:cover;border-radius:5px;flex:none}
+.pick div{min-width:0;flex:1}
+.pick b{display:block;font:600 1.35rem/1.15 var(--serif);color:var(--ivory)}
+.pick small{display:block;font-size:.84rem;color:var(--mute)}
+.pick i{font-style:normal;color:var(--yellow);padding-right:6px}
+@keyframes zoom{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes rise{from{transform:translateY(110%)}to{transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* faixa que corre */
+.ticker{overflow:hidden;background:var(--yellow);color:var(--ink);padding-block:12px;white-space:nowrap}
+.ticker div{display:inline-flex;animation:slide 32s linear infinite}
+.ticker span{font:italic 500 1.45rem/1.2 var(--serif)}
+.ticker span::after{content:"✦";font-style:normal;font-size:.8rem;margin-inline:28px;vertical-align:middle}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* empreendimentos */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.head p{max-width:34ch}
+.anchor{display:block;height:0;scroll-margin-top:86px}
+.prod{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:28px;min-height:560px}
+.gal{position:relative;min-width:0;background:#0c0f20}
+.prod.flip .gal{order:2}
+.track{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track figure{margin:0;flex:0 0 100%;height:100%;scroll-snap-align:start;position:relative;overflow:hidden}
+.track img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.track .fit img{object-fit:contain}
+.gal:hover .track img{transform:scale(1.05)}
+.track figcaption{position:absolute;left:14px;bottom:14px;background:rgba(12,15,32,.82);color:var(--ivory);font-size:.8rem;padding:6px 14px;border-radius:99px}
+.nav{position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:6px}
+.nav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);background:rgba(12,15,32,.82);color:var(--ivory);font:400 1.3rem/1 var(--sans);cursor:pointer;transition:background .25s,color .25s}
+.nav button:hover{background:var(--yellow);color:var(--ink)}
+.nav span{min-width:48px;text-align:center;font-size:.8rem;padding:5px 8px;border-radius:99px;background:rgba(12,15,32,.82);color:var(--ivory);font-variant-numeric:tabular-nums}
+.tag{position:absolute;left:14px;top:14px;z-index:2;background:var(--yellow);color:var(--ink);font:600 .7rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:99px}
+.info{padding:32px 36px;display:flex;flex-direction:column;justify-content:center;gap:20px;min-width:0}
+.info h3{font-size:clamp(2.6rem,4.2vw,3.6rem);margin-top:2px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin:0;padding:0;list-style:none}
+.facts li{padding:12px 8px 12px 0}
+.facts li+li{border-left:1px solid var(--line);padding-left:14px}
+.facts b{display:block;font:600 1.7rem/1.1 var(--serif);color:var(--ivory);white-space:nowrap;font-variant-numeric:lining-nums}
+.facts span{display:block;font-size:.76rem;color:var(--mute);line-height:1.35}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line-2);border-radius:99px;padding:3px 13px;font-size:.82rem;color:var(--ivory)}
+.price small{display:block;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.price strong{display:block;font:600 clamp(2.4rem,3.8vw,3.1rem)/1.1 var(--serif);color:var(--yellow);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.price p{font-size:.92rem}
+.info .btn{flex:none}
+.note{font-size:.82rem;color:var(--mute)}
+@media (min-width:1001px) and (min-height:700px){
+  .prod{position:sticky;top:82px;height:min(620px,calc(100vh - 118px));min-height:0;box-shadow:0 -18px 40px rgba(6,8,20,.45)}
+  #oasis-lumiere{top:96px}
+  #domus{top:110px}
+  .info{gap:16px}
+}
+
+/* sobre */
+.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end}
+.about p{font-size:1.1rem;max-width:42ch}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:52px;border-block:1px solid var(--paper-line)}
+.num{padding:22px 16px 18px 0}
+.num+.num{border-left:1px solid var(--paper-line);padding-left:24px}
+.num b{display:block;font:500 clamp(2.8rem,6.4vw,5.4rem)/1 var(--serif);color:var(--ink);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.num span{display:block;font-size:.88rem}
+.values{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.values li{border:1px solid var(--ink);border-radius:99px;padding:7px 18px;color:var(--ink);font-size:.9rem}
+.steps{position:relative;list-style:none;margin:52px 0 0;padding:24px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps::before,.steps::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--paper-line)}
+.steps::after{background:var(--ink);transform-origin:0 50%;transition:transform 1.6s var(--ease) .2s}
+.js .steps::after{transform:scaleX(0)}
+.js .steps.in::after{transform:none}
+.steps li{counter-increment:s;font:600 1.35rem/1.2 var(--serif);color:var(--ink)}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font:500 .8rem/1 var(--sans);letter-spacing:.16em;color:var(--ink-2);margin-bottom:9px}
+
+/* serviços */
+.rows{border-top:1px solid var(--line)}
+.rows a{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr) 46px;gap:20px;align-items:center;padding-block:18px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--mute)}
+.rows h3{font-size:clamp(1.7rem,3.2vw,2.5rem);transition:color .3s,transform .35s var(--ease)}
+.rows i{width:46px;height:46px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font-style:normal;color:var(--ivory);transition:background .3s,color .3s,transform .35s var(--ease)}
+.rows a:hover h3{color:var(--yellow);transform:translateX(12px)}
+.rows a:hover i{background:var(--yellow);border-color:var(--yellow);color:var(--ink);transform:rotate(45deg)}
+
+/* busca */
+#busca{padding-bottom:96px}
+.askbox{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;align-items:center}
+.askbox h2{margin-bottom:8px}
+.finder{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.tabs label{position:relative}
+.tabs input{position:absolute;opacity:0;pointer-events:none}
+.tabs span{display:block;text-align:center;padding:11px 4px;border:1px solid var(--line);border-radius:99px;font-size:.9rem;cursor:pointer;transition:background .25s,color .25s}
+.tabs input:checked+span{background:var(--ivory);border-color:var(--ivory);color:var(--ink);font-weight:600}
+.tabs input:focus-visible+span{outline:2px solid var(--yellow);outline-offset:2px}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center}
+.field{border:1px solid var(--line);border-radius:var(--r);padding:7px 12px 5px;min-width:0}
+.field label{display:block;font-size:.72rem;color:var(--mute)}
+.field select{width:100%;border:0;background:var(--panel);color:var(--ivory);font:500 1rem/1.4 var(--sans);margin-left:-3px}
+
+/* equipe e fechamento */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.person{display:flex;align-items:center;gap:16px;border:1px solid var(--paper-line);border-radius:99px;padding:12px;background:#fff;text-decoration:none;color:var(--ink-2);transition:transform .3s var(--ease),border-color .3s}
+.person:hover{transform:translateY(-4px);border-color:var(--ink)}
+.person .ini{width:58px;height:58px;border-radius:50%;background:var(--ink);display:grid;place-items:center;font:600 1.4rem/1 var(--serif);color:var(--yellow);flex:none}
+.person .who{flex:1;min-width:0}
+.person b{display:block;font:600 1.4rem/1.15 var(--serif);color:var(--ink)}
+.person small{font-size:.82rem}
+.person>.wa-ico{width:22px;height:22px;color:var(--ink);margin-right:14px}
+.end{text-align:center}
+.end h2{font-size:clamp(2.8rem,6.6vw,5.4rem);max-width:13ch;margin:0 auto 30px}
+.end .btns{justify-content:center}
+footer{border-top:1px solid var(--line);font-size:.86rem;color:var(--mute)}
+footer .wrap{padding-block:28px 104px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer b{color:var(--ivory)}
+.float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:40;width:58px;height:58px;border-radius:50%;background:#158f4a;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:opacity .3s,transform .3s var(--ease),visibility .3s}
+.float.hide{opacity:0;visibility:hidden;transform:scale(.6)}
+.float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #158f4a;animation:ping 2.8s ease-out infinite}
+.float .wa-ico{width:30px;height:30px}
+@keyframes ping{0%{transform:scale(1);opacity:.9}60%,100%{transform:scale(1.6);opacity:0}}
+
+/* revelar ao rolar */
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .menu{display:none}
+  .prod,.askbox,.about{grid-template-columns:minmax(0,1fr)}
+  .askbox,.about{gap:24px}
+  .prod{min-height:0}
+  .prod.flip .gal{order:0}
+  .gal{aspect-ratio:4/3}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .num:nth-child(3){border-left:0;padding-left:0}
+  .num:nth-child(n+3){border-top:1px solid var(--paper-line)}
+  .team,.picks{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .band{padding-block:64px}
+  #busca{padding-bottom:64px}
+  .top .btn span{display:none}
+  .top .btn{width:44px;padding:0}
+  .brand img{height:36px}
+  .hero::after{background:linear-gradient(0deg,var(--bg) 24%,rgba(18,21,42,.66) 66%,rgba(18,21,42,.25) 100%)}
+  .hero .btns,.hero .btns .btn{width:100%}
+  .picks{gap:8px;margin-top:18px}
+  .pick img{width:52px;height:52px}
+  .info{padding:24px 18px;gap:18px}
+  .facts b{font-size:1.4rem}
+  .fields{grid-template-columns:minmax(0,1fr)}
+  .tabs span{font-size:.82rem}
+  .rows a{grid-template-columns:minmax(0,1fr) 46px;gap:2px 14px}
+  .rows h3{grid-column:1;grid-row:1}
+  .rows p{grid-column:1;grid-row:2;font-size:.92rem}
+  .rows i{grid-column:2;grid-row:1/span 2}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .person{border-radius:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol></svg>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="bdi-img/logo.webp" width="893" height="174" alt="Banco de Imóveis"></a>
+    <nav class="menu" aria-label="Seções"><a href="#empreendimentos">Empreendimentos</a><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#equipe">Equipe</a></nav>
+    <a class="btn o" data-wa="Olá! Vim pelo site do Banco de Imóveis e gostaria de falar com um corretor." href="https://wa.me/5547999906618" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg><span>WhatsApp</span></a>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <img src="bdi-img/hero.webp" width="1600" height="620" alt="Vista aérea da praia e do centro de Navegantes" fetchpriority="high">
+  <div class="wrap">
+    <p class="kicker">Navegantes · Santa Catarina</p>
+    <h1><span><b>Viver ou investir</b></span> <span><b><em>perto do mar.</em></b></span></h1>
+    <div class="row">
+      <p class="lead">Studios e lofts selecionados por quem está há 40 anos no mercado.</p>
+      <div class="btns"><a class="btn" data-wa="Olá! Vim pelo site e quero saber dos empreendimentos em Navegantes." href="https://wa.me/5547999906618" target="_blank" rel="noopener"><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Falar com corretor</a></div>
+    </div>
+    <nav class="picks" aria-label="Empreendimentos">
+      <a class="pick" href="#ir-grand-loft"><img src="bdi-img/gl-loft.webp" alt=""><div><b>Grand Loft</b><small>a partir de R$ 508 mil</small></div><i aria-hidden="true">↓</i></a>
+      <a class="pick" href="#ir-oasis"><img src="bdi-img/oa-torre.webp" alt=""><div><b>Oasis Lumière</b><small>a partir de R$ 439 mil</small></div><i aria-hidden="true">↓</i></a>
+      <a class="pick" href="#ir-domus"><img src="bdi-img/do-salao.webp" alt=""><div><b>Domus</b><small>a partir de R$ 359 mil</small></div><i aria-hidden="true">↓</i></a>
+    </nav>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>Studios e lofts</span><span>Perto do mar</span><span>Short stay</span><span>Direto com a construtora</span><span>Navegantes</span><span>Studios e lofts</span><span>Perto do mar</span><span>Short stay</span><span>Direto com a construtora</span><span>Navegantes</span>
+</div></div>
+
+<section class="wrap band" id="empreendimentos">
+  <div class="head rv">
+    <h2>Três endereços <em>na praia.</em></h2>
+    <p>Passe as fotos e chame no botão do que interessar.</p>
+  </div>
+
+  <span class="anchor" id="ir-grand-loft"></span>
+  <article class="prod" id="grand-loft">
+    <div class="gal">
+      <div class="track" tabindex="0" aria-label="Fotos do Grand Loft">
+        <figure><img src="bdi-img/gl-loft.webp" width="1080" height="485" alt="Loft duplex com escada iluminada" loading="lazy"><figcaption>Loft duplex</figcaption></figure>
+        <figure><img src="bdi-img/gl-rooftop.webp" width="580" height="530" alt="Piscina no rooftop ao entardecer" loading="lazy"><figcaption>Rooftop com piscina</figcaption></figure>
+        <figure><img src="bdi-img/gl-quarto.webp" width="1080" height="705" alt="Quarto com cabeceira estofada" loading="lazy"><figcaption>Quarto</figcaption></figure>
+        <figure><img src="bdi-img/gl-praia.webp" width="1080" height="515" alt="Praia e centro de Navegantes vistos do alto" loading="lazy"><figcaption>Centro de Navegantes</figcaption></figure>
+      </div>
+    </div>
+    <div class="info">
+      <div><p class="kicker">Centro de Navegantes</p><h3>Grand Loft</h3></div>
+      <ul class="facts"><li><b>170 m</b><span>da praia</span></li><li><b>33–96</b><span>m² de área</span></li><li><b>2030</b><span>entrega em agosto</span></li></ul>
+      <ul class="chips"><li>Rooftop com piscina</li><li>Short stay</li><li>Coworking</li><li>Mini market</li></ul>
+      <div class="price"><small>A partir de</small><strong>R$ 508.836,14</strong><p>Entrada de R$ 50 mil, direto com a construtora.</p></div>
+      <a class="btn" data-wa="Olá! Vim pelo site e quero saber mais sobre o Grand Loft, no Centro de Navegantes." href="https://wa.me/5547999906618" target="_blank" rel="noopener"><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Quero o Grand Loft</a>
+    </div>
+  </article>
+
+  <span class="anchor" id="ir-oasis"></span>
+  <article class="prod flip" id="oasis-lumiere">
+    <div class="gal">
+      <span class="tag">Pré-lançamento</span>
+      <div class="track" tabindex="0" aria-label="Imagens do Oasis Lumière">
+        <figure><img src="bdi-img/oa-torre.webp" width="532" height="780" alt="Torre do Oasis Lumière iluminada ao anoitecer" loading="lazy"><figcaption>Fachada</figcaption></figure>
+        <figure class="fit"><img src="bdi-img/oa-living.webp" width="285" height="350" alt="Sala integrada com sofá e cozinha" loading="lazy"><figcaption>Studio decorado</figcaption></figure>
+        <figure><img src="bdi-img/oa-praia.webp" width="1080" height="435" alt="Orla do Gravatá, em Navegantes" loading="lazy"><figcaption>Orla do Gravatá</figcaption></figure>
+        <figure><img src="bdi-img/oa-orla.webp" width="535" height="855" alt="Torre vista com a cidade ao fundo" loading="lazy"><figcaption>Vista da torre</figcaption></figure>
+      </div>
+    </div>
+    <div class="info">
+      <div><p class="kicker">Gravatá, Navegantes</p><h3>Oasis Lumière</h3></div>
+      <ul class="facts"><li><b>450 m</b><span>do mar</span></li><li><b>37 m²</b><span>privativos</span></li><li><b>6 km</b><span>do aeroporto e do Beto Carrero</span></li></ul>
+      <ul class="chips"><li>Piscina</li><li>Academia</li><li>Coworking</li><li>Ideal para temporada</li></ul>
+      <div class="price"><small>A partir de</small><strong>R$ 439.000,00</strong><p>Parcelas de R$ 1.892,01.</p></div>
+      <a class="btn" data-wa="Olá! Vim pelo site e quero saber mais sobre o pré-lançamento Oasis Lumière, no Gravatá." href="https://wa.me/5547999906618" target="_blank" rel="noopener"><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Quero o Oasis Lumière</a>
+    </div>
+  </article>
+
+  <span class="anchor" id="ir-domus"></span>
+  <article class="prod" id="domus">
+    <div class="gal">
+      <div class="track" tabindex="0" aria-label="Imagens do Domus">
+        <figure><img src="bdi-img/do-salao.webp" width="1080" height="693" alt="Salão de festas com mesa redonda e sacada" loading="lazy"><figcaption>Salão de festas</figcaption></figure>
+        <figure><img src="bdi-img/do-studio.webp" width="1080" height="570" alt="Studio com janelas voltadas para o mar" loading="lazy"><figcaption>Studio</figcaption></figure>
+        <figure><img src="bdi-img/do-fachada.webp" width="562" height="690" alt="Fachada do Domus com sacadas" loading="lazy"><figcaption>Fachada</figcaption></figure>
+      </div>
+    </div>
+    <div class="info">
+      <div><p class="kicker">Gravatá, Navegantes</p><h3>Domus</h3></div>
+      <ul class="facts"><li><b>450 m</b><span>do mar</span></li><li><b>30 m²</b><span>privativos</span></li><li><b>80%</b><span>de financiamento, até</span></li></ul>
+      <ul class="chips"><li>Studios compactos</li><li>Salão de festas com sacada</li></ul>
+      <div class="price"><small>A partir de</small><strong>R$ 359.000,00</strong><p>Financiamento direto com a construtora.</p></div>
+      <a class="btn" data-wa="Olá! Vim pelo site e quero saber mais sobre o Domus, no Gravatá." href="https://wa.me/5547999906618" target="_blank" rel="noopener"><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Quero o Domus</a>
+    </div>
+  </article>
+  <p class="note">Valores e condições dos materiais de divulgação, sujeitos a alteração e à disponibilidade. Imagens ilustrativas.</p>
+</section>
+
+<section class="paper band" id="sobre">
+  <div class="wrap">
+    <div class="about rv">
+      <h2>Há 40 anos, cada imóvel é <em>um projeto de vida.</em></h2>
+      <p>Conhecimento da região para orientar quem compra, vende ou aluga, do primeiro contato à conclusão do negócio.</p>
+    </div>
+    <div class="nums rv">
+      <div class="num"><b data-count="40">40</b><span>anos de mercado</span></div>
+      <div class="num"><b data-count="12">12</b><span>cidades atendidas</span></div>
+      <div class="num"><b data-count="6">6</b><span>serviços</span></div>
+      <div class="num"><b>J-1848</b><span>CRECI da imobiliária</span></div>
+    </div>
+    <ul class="values rv"><li>Experiência</li><li>Conhecimento da região</li><li>Atendimento próximo</li><li>Confiança e compromisso</li></ul>
+    <ol class="steps rv" aria-label="Como funciona"><li>Primeiro contato</li><li>Seleção das oportunidades</li><li>Visitas e orientação</li><li>Negociação e fechamento</li><li>Até a conclusão</li></ol>
+  </div>
+</section>
+
+<section class="wrap band" id="servicos">
+  <div class="head rv"><h2>Para cada <em>mudança.</em></h2></div>
+  <div class="rows">
+    <a class="rv" data-wa="Olá! Gostaria de saber sobre venda de imóveis." href="https://wa.me/5547999906618" target="_blank" rel="noopener"><h3>Venda de imóveis</h3><p>Compra e venda acompanhadas até o fim.</p><i aria-hidden="true">↗</i></a>
+    <a class="rv" data-wa="Olá! Gostaria de saber sobre locação." href="https://wa.me/5547999906618" target="_blank" rel="noopener"><h3>Locação</h3><p>Para alugar ou colocar o seu para alugar.</p><i aria-hidden="true">↗</i></a>
+    <a class="rv" data-wa="Olá! Gostaria de saber sobre administração de aluguéis." href="https://wa.me/5547999906618" target="_blank" rel="noopener"><h3>Administração de aluguéis</h3><p>Cuidamos do seu imóvel alugado.</p><i aria-hidden="true">↗</i></a>
+    <a class="rv" data-wa="Olá! Quero avaliar o meu imóvel." href="https://wa.me/5547999906618" target="_blank" rel="noopener"><h3>Avaliação de imóvel</h3><p>Saiba quanto vale o seu.</p><i aria-hidden="true">↗</i></a>
+    <a class="rv" data-wa="Olá! Gostaria de ajuda com financiamento de imóvel." href="https://wa.me/5547999906618" target="_blank" rel="noopener"><h3>Ajuda com financiamento</h3><p>Condições explicadas, passo a passo.</p><i aria-hidden="true">↗</i></a>
+    <a class="rv" data-wa="Olá! Gostaria de conhecer os lançamentos disponíveis." href="https://wa.me/5547999906618" target="_blank" rel="noopener"><h3>Lançamentos</h3><p>Novidades para morar ou investir.</p><i aria-hidden="true">↗</i></a>
+  </div>
+</section>
+
+<section class="wrap" id="busca">
+  <div class="askbox rv">
+    <div><h2>Procura <em>outro?</em></h2><p>A mensagem sai pronta no WhatsApp.</p></div>
+    <form class="finder" id="ask">
+      <div class="tabs" role="radiogroup" aria-label="O que você quer">
+        <label><input type="radio" name="quero" value="comprar" id="q1" checked><span>Comprar</span></label>
+        <label><input type="radio" name="quero" value="alugar" id="q2"><span>Alugar</span></label>
+        <label><input type="radio" name="quero" value="vender" id="q3"><span>Vender</span></label>
+        <label><input type="radio" name="quero" value="avaliar" id="q4"><span>Avaliar</span></label>
+      </div>
+      <div class="fields">
+        <div class="field"><label for="tipo">Tipo de imóvel</label><select id="tipo"><option value="casa">Casa</option><option value="apartamento">Apartamento</option><option value="terreno">Terreno</option><option value="imóvel comercial">Comercial</option></select></div>
+        <div class="field"><label for="cidade">Cidade</label><select id="cidade"><option>Navegantes</option><option>Penha</option><option>Itajaí</option><option>Piçarras</option><option>Barra Velha</option><option>Itapema</option><option>Ilhota</option><option>Gaspar</option><option>Blumenau</option><option>Pomerode</option><option>Balneário Camboriú</option><option>Camboriú</option></select></div>
+        <a class="btn" id="askgo" href="https://wa.me/5547999906618" target="_blank" rel="noopener"><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Enviar</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="paper band" id="equipe">
+  <div class="wrap">
+    <h2 class="rv">Com quem <em>você vai falar.</em></h2>
+    <div class="team rv">
+      <a class="person" data-wa="Olá! Vim pelo site e gostaria de falar com Livia Melo." href="https://wa.me/5547999906618" target="_blank" rel="noopener"><span class="ini" aria-hidden="true">LM</span><span class="who"><b>Livia Melo</b><small>CRECI-SC 74549</small></span><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg></a>
+      <a class="person" data-wa="Olá! Vim pelo site e gostaria de falar com Dinaê Aline." href="https://wa.me/5547999906618" target="_blank" rel="noopener"><span class="ini" aria-hidden="true">DA</span><span class="who"><b>Dinaê Aline</b><small>CRECI-SC 44176</small></span><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg></a>
+      <a class="person" data-wa="Olá! Vim pelo site e gostaria de falar com Luiz Machado." href="https://wa.me/5547999906618" target="_blank" rel="noopener"><span class="ini" aria-hidden="true">LM</span><span class="who"><b>Luiz Machado</b><small>CRECI-SC 3377</small></span><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap band end">
+  <div class="rv">
+    <h2>Vamos achar o seu <em>lugar na praia?</em></h2>
+    <div class="btns"><a class="btn" data-wa="Olá! Vim pelo site do Banco de Imóveis e gostaria de falar com um corretor." href="https://wa.me/5547999906618" target="_blank" rel="noopener"><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Chamar no WhatsApp</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img class="foot-logo" src="bdi-img/logo.webp" width="893" height="174" alt="Banco de Imóveis" loading="lazy"><p>CRECI J-1848</p></div>
+    <p>Imobiliária Banco de Imóveis EIRELI - ME · CNPJ 80.438.757/0001-09</p>
+  </div>
+</footer>
+
+<a class="float" data-wa="Olá! Vim pelo site do Banco de Imóveis e gostaria de falar com um corretor." href="https://wa.me/5547999906618" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg></a>
+
+<script>
+// Único ponto de troca do WhatsApp (DDI+DDD+número, só dígitos).
+var WA_NUMBER="5547999906618";
+function wa(msg){return"https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(msg)}
+document.querySelectorAll("[data-wa]").forEach(function(a){a.href=wa(a.getAttribute("data-wa"))});
+
+var calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Topo sólido e barra de progresso.
+var bar=document.getElementById("progress"),head=document.getElementById("top"),flutua=document.querySelector(".float");
+function onScroll(){
+  var max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform="scaleX("+(max>0?Math.min(1,scrollY/max):0)+")";
+  head.classList.toggle("solid",scrollY>40);
+  flutua.classList.toggle("hide",scrollY<innerHeight*.6);
+}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+// Contagem dos números.
+function count(el){
+  var end=+el.getAttribute("data-count"),t0=null;
+  function step(t){
+    if(t0===null)t0=t;
+    var p=Math.min(1,(t-t0)/1200);
+    el.textContent=Math.round(end*(1-Math.pow(1-p,3)));
+    if(p<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+// Blocos aparecem ao rolar. Sem suporte, tudo já fica visível.
+if(!calm&&"IntersectionObserver"in window){
+  document.documentElement.classList.add("js");
+  var io=new IntersectionObserver(function(list){
+    list.forEach(function(e){
+      if(!e.isIntersecting)return;
+      e.target.classList.add("in");
+      e.target.querySelectorAll("[data-count]").forEach(count);
+      io.unobserve(e.target);
+    });
+  },{threshold:.12});
+  document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+}
+
+// Galerias: arrasta com o dedo no celular; setas no computador.
+document.querySelectorAll(".gal").forEach(function(gal){
+  var track=gal.querySelector(".track"),total=track.children.length,i=0;
+  var nav=document.createElement("div");nav.className="nav";
+  nav.innerHTML='<button type="button" aria-label="Imagem anterior">‹</button><span></span><button type="button" aria-label="Próxima imagem">›</button>';
+  gal.appendChild(nav);
+  var label=nav.querySelector("span"),btns=nav.querySelectorAll("button");
+  function show(){label.textContent=(i+1)+" / "+total}
+  function go(n){i=(n+total)%total;track.scrollTo({left:i*track.clientWidth,behavior:calm?"auto":"smooth"});show()}
+  btns[0].addEventListener("click",function(){go(i-1)});
+  btns[1].addEventListener("click",function(){go(i+1)});
+  var t;
+  track.addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(function(){i=Math.round(track.scrollLeft/track.clientWidth);show()},90)},{passive:true});
+  show();
+});
+
+var form=document.getElementById("ask"),go=document.getElementById("askgo"),cidade=document.getElementById("cidade"),tipo=document.getElementById("tipo");
+function askMsg(){
+  var q=form.querySelector("input[name=quero]:checked").value,t=tipo.value;
+  return"Olá! Vim pelo site e quero "+q+" "+(t==="casa"?"uma":"um")+" "+t+" em "+cidade.value+".";
+}
+function sync(){go.href=wa(askMsg())}
+form.addEventListener("change",sync);
+form.addEventListener("submit",function(e){e.preventDefault()});
+sync();
+</script>
+</body>
+</html>
